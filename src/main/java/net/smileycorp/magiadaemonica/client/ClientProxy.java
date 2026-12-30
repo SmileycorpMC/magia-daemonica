@@ -34,6 +34,7 @@ import net.smileycorp.magiadaemonica.common.blocks.DaemonicaBlocks;
 import net.smileycorp.magiadaemonica.common.entities.EntityContract;
 import net.smileycorp.magiadaemonica.common.entities.EntityDemonicTrader;
 import net.smileycorp.magiadaemonica.common.items.DaemonicaItems;
+import net.smileycorp.magiadaemonica.common.items.ItemPotableMaterial;
 import net.smileycorp.magiadaemonica.common.items.relics.ItemCalixPerpetuus;
 import net.smileycorp.magiadaemonica.common.rituals.summoning.SummoningCircle;
 import net.smileycorp.magiadaemonica.config.ClientConfig;
@@ -94,6 +95,7 @@ public class ClientProxy extends CommonProxy {
 		ItemColors registry = event.getItemColors();
 		registry.registerItemColorHandler(((stack, tintIndex) -> tintIndex > 0 && ItemCalixPerpetuus.hasPotion(stack)
 				? PotionUtils.getColor(stack) : -1), DaemonicaItems.CALIX_PERPETUUS);
+		registry.registerItemColorHandler(((stack, tintIndex) -> tintIndex == 0 ? ItemPotableMaterial.getColour(stack) : -1), DaemonicaItems.POTABLE_MATERIAL);
 	}
 
 	@SubscribeEvent

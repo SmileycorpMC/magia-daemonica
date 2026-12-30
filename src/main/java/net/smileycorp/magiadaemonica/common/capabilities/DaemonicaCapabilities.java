@@ -25,5 +25,8 @@ public class DaemonicaCapabilities {
 
 	@CapabilityInject(Effects.class)
 	public final static Capability<Effects> EFFECTS = null;
+
+	@CapabilityInject(MoonCharging.class)
+	public final static Capability<MoonCharging> MOON_CHARGING = null;
 	
 }

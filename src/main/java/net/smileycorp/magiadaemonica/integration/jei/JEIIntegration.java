@@ -4,6 +4,7 @@ import mezz.jei.api.*;
 import mezz.jei.api.gui.ICraftingGridHelper;
 import mezz.jei.api.recipe.IRecipeCategoryRegistration;
 import mezz.jei.api.recipe.VanillaRecipeCategoryUid;
+import net.smileycorp.magiadaemonica.common.recipes.MoonChargingRegistry;
 import net.smileycorp.magiadaemonica.common.recipes.PlantHybridizationRegistry;
 
 import javax.annotation.Nonnull;
@@ -16,6 +17,7 @@ public class JEIIntegration implements IModPlugin {
         IJeiHelpers jeiHelpers = registry.getJeiHelpers();
         IGuiHelper guiHelper = jeiHelpers.getGuiHelper();
         registry.addRecipeCategories(new PlantHybridizationCategory(guiHelper));
+        registry.addRecipeCategories(new MoonChargingCategory(guiHelper));
     }
 
     @Override
@@ -26,6 +28,9 @@ public class JEIIntegration implements IModPlugin {
 
         registry.handleRecipes(PlantHybridizationRegistry.HybridizationRecipe.class, PlantHybridizationCategory.Wrapper::new, PlantHybridizationCategory.ID);
         registry.addRecipes(PlantHybridizationRegistry.getInstance().getRecipes(), PlantHybridizationCategory.ID);
+
+        registry.handleRecipes(MoonChargingRegistry.MoonChargingRecipe.class, MoonChargingCategory.Wrapper::new, MoonChargingCategory.ID);
+        registry.addRecipes(MoonChargingRegistry.getInstance().getRecipes(), MoonChargingCategory.ID);
     }
 
 }

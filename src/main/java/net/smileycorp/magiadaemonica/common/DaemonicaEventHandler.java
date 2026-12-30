@@ -8,6 +8,7 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.IEntityOwnable;
 import net.minecraft.entity.ai.attributes.AbstractAttributeMap;
 import net.minecraft.entity.ai.attributes.IAttributeInstance;
+import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.monster.EntityEndermite;
 import net.minecraft.entity.monster.IMob;
 import net.minecraft.entity.player.EntityPlayer;
@@ -30,6 +31,7 @@ import net.minecraftforge.event.AttachCapabilitiesEvent;
 import net.minecraftforge.event.ServerChatEvent;
 import net.minecraftforge.event.entity.EntityEvent;
 import net.minecraftforge.event.entity.EntityJoinWorldEvent;
+import net.minecraftforge.event.entity.item.ItemExpireEvent;
 import net.minecraftforge.event.entity.living.*;
 import net.minecraftforge.event.entity.player.AttackEntityEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent.Clone;
@@ -69,6 +71,7 @@ public class DaemonicaEventHandler {
 	@SubscribeEvent
 	public void attachEntityCapabilities(AttachCapabilitiesEvent<Entity> event) {
 		Entity entity = event.getObject();
+		if (entity instanceof EntityItem) event.addCapability(Constants.loc("moon_charging"), new MoonCharging.Provider());
 		if (!(entity instanceof EntityPlayer)) return;
 		if (!entity.hasCapability(DaemonicaCapabilities.SOUL, null)) event.addCapability(Constants.loc("soul"), new Soul.Provider());
 		if (!entity.hasCapability(DaemonicaCapabilities.CONTRACTS, null)) event.addCapability(Constants.loc("contracts"), new Contracts.Provider());
@@ -310,6 +313,15 @@ public class DaemonicaEventHandler {
 		ItemStack stack = event.getItem();
 		if (stack.getItemUseAction() != EnumAction.EAT && stack.getItemUseAction() != EnumAction.DRINK) return;
 		ComponentTracker.addConsumed((EntityPlayer) entity, stack);
+	}
+
+	@SubscribeEvent
+	public void itemExpire(ItemExpireEvent event) {
+		EntityItem entity = event.getEntityItem();
+		if (!entity.hasCapability(DaemonicaCapabilities.MOON_CHARGING, null)) return;
+		if (!entity.getCapability(DaemonicaCapabilities.MOON_CHARGING, null).isCharging()) return;
+		event.setExtraLife(1200);
+		event.setCanceled(true);
 	}
 
 }

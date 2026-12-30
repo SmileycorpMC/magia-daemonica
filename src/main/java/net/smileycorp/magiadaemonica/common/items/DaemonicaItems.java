@@ -30,6 +30,7 @@ public class DaemonicaItems {
     public static final ItemDaemonicaHerb HERB = new ItemDaemonicaHerb();
     public static final ItemDaemonicaFood FOOD = new ItemDaemonicaFood();
     public static final ItemDaemonicaMaterial MATERIAL = new ItemDaemonicaMaterial();
+    public static final ItemPotableMaterial POTABLE_MATERIAL = new ItemPotableMaterial();
 
     //tools
     public static final ItemChalkStick CHALK_STICK = new ItemChalkStick();

@@ -12,6 +12,9 @@ item.magiadaemonica.oak_bark.name=Oak Bark
 item.magiadaemonica.oak_ash.name=Oak Ash
 item.magiadaemonica.birch_bark.name=Birch Bark
 
+item.magiadaemonica.newmoon_water.name=Newmoon Water
+item.magiadaemonica.fullmoon_water.name=Fullmoon Water
+
 item.magiadaemonica.spearmint_seeds.name=Spearmint Seeds
 item.magiadaemonica.watermint_seeds.name=Watermint Seeds
 
@@ -221,4 +224,14 @@ command.magiadaemonica.boons.remove.failure=Unable to remove boon %2$s from %1$s
 command.magiadaemonica.boons.failure.subcommand=%1$s is not a recognized subcommand.
 command.magiadaemonica.boons.failure.args=Command %1$s requires a specified boon.
 
+moon_phase.full_moon=Full Moon
+moon_phase.waning_gibbous=Waning Gibbous
+moon_phase.last_quarter=Last Quarter
+moon_phase.waning_crescent=Waning Crescent
+moon_phase.new_moon=New Moon
+moon_phase.waxing_gibbous=Waxing Gibbous
+moon_phase.first_quarter=First Quarter
+moon_phase.waxing_crescent=Waxing Crescent
+
 jei.category.magiadaemonica.plant_hybridizations=Plant Hybridizations
+jei.category.magiadaemonica.moon_charging=Moon Charging

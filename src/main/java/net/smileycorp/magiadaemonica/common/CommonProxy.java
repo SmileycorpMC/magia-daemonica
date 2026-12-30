@@ -45,6 +45,7 @@ public class CommonProxy {
 		CapabilityManager.INSTANCE.register(Boons.class, new Boons.Storage(), Boons.Impl::new);
 		CapabilityManager.INSTANCE.register(ComponentTracker.class, new ComponentTracker.Storage(), () -> new ComponentTracker.Impl(null));
 		CapabilityManager.INSTANCE.register(Effects.class, new Effects.Storage(), Effects.Impl::new);
+		CapabilityManager.INSTANCE.register(MoonCharging.class, new MoonCharging.Storage(), MoonCharging.Impl::new);
 
 		//registries
 		DaemonicaAdvancements.register();
