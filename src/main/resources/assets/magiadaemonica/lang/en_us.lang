@@ -123,6 +123,8 @@ curse.magiadaemonica.conspicuous=Conspicuous
 curse.magiadaemonica.conspicuous.description=Monsters see you from further away
 curse.magiadaemonica.corrosion=Corrosion
 curse.magiadaemonica.corrosion.description=Tools and armor degrade more quickly
+curse.magiadaemonica.blasphemy=Blasphemy
+curse.magiadaemonica.blasphemy.description=Potion effects cannot be cured
 
 boon.magiadaemonica.dealmaker=Dealmaker
 boon.magiadaemonica.dealmaker.description=Demons offer additional contracts

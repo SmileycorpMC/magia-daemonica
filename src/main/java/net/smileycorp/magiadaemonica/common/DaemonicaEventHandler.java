@@ -226,8 +226,13 @@ public class DaemonicaEventHandler {
 
 	@SubscribeEvent
 	public void potionRemoved(PotionEvent.PotionRemoveEvent event) {
+		EntityLivingBase entity = event.getEntityLiving();
+		if (entity instanceof EntityPlayer && Curses.has((EntityPlayer) entity, CursesRegistry.BLASPHEMY)) {
+			event.setCanceled(true);
+			return;
+		}
 		if (event.getPotion() == DaemonicaPotions.SIN && PotionSin.REMOVABLE) return;
-		if (event.getEntityLiving().isPotionActive(DaemonicaPotions.SIN)) event.setCanceled(true);
+		if (entity.isPotionActive(DaemonicaPotions.SIN)) event.setCanceled(true);
 	}
 
 	@SubscribeEvent(priority = EventPriority.LOWEST)

@@ -8,6 +8,8 @@ import net.minecraft.client.gui.GuiIngame;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 import net.smileycorp.magiadaemonica.client.ClientUtils;
+import net.smileycorp.magiadaemonica.common.capabilities.Curses;
+import net.smileycorp.magiadaemonica.common.demons.contracts.CursesRegistry;
 import net.smileycorp.magiadaemonica.common.potions.DaemonicaPotions;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -19,7 +21,7 @@ public class MixinGuiIngame {
     public void magiadaemonica$drawActivePotionEffects$renderHUDEffect(Potion instance, PotionEffect effect, Gui gui, int x, int y, float z, float alpha, Operation<Void> original) {
         original.call(instance, effect, gui, x, y, z, alpha);
         Minecraft mc = Minecraft.getMinecraft();
-        if (!mc.player.isPotionActive(DaemonicaPotions.SIN)) return;
+        if (!mc.player.isPotionActive(DaemonicaPotions.SIN) &!Curses.has(mc.player, CursesRegistry.BLASPHEMY)) return;
         if (instance == DaemonicaPotions.SIN) return;
         ClientUtils.renderSinLock(x + 1, y + 1);
     }

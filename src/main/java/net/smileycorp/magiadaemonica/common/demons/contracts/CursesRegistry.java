@@ -26,6 +26,7 @@ public class CursesRegistry {
     public static final ResourceLocation ICESOLES = register(Constants.loc("icesoles"), 1);
     public static final ResourceLocation CONSPICUOUS = register(Constants.loc("conspicuous"), 5);
     public static final ResourceLocation CORROSION = register(Constants.loc("corrosion"), 6);
+    public static final ResourceLocation BLASPHEMY = register(Constants.loc("blasphemy"), 1);
 
     private static ResourceLocation register(ResourceLocation id, int maxLevel) {
         CURSES.put(id, maxLevel);
