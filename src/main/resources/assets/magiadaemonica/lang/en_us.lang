@@ -20,13 +20,13 @@ item.magiadaemonica.bone_knife.name=Bone Knife
 item.magiadaemonica.lapis_knife.name=Lapis Lazuli Knife
 item.magiadaemonica.prismarine_knife.name=Prismarine Knife
 item.magiadaemonica.obsidian_knife.name=Obsidian Knife
-item.magiadaemonica.knife.tooltip=Hold use to prick your finger
+item.magiadaemonica.knife.tooltip=Hold %1$s to prick your finger
 
 item.magiadaemonica.blank_scroll.name=Blank Scroll
-item.magiadaemonica.blank_scroll.tooltip=Use to inscribe with text that can later be filled into the chat bar
+item.magiadaemonica.blank_scroll.tooltip=%1$s to inscribe with text that can later be filled into the chat bar
 item.magiadaemonica.inscribed_scroll.name=Inscribed Scroll
 item.magiadaemonica.inscribed_scroll.tooltip=Inscribed text: %1$s
-item.magiadaemonica.inscribed_scroll.tooltip1=Use to fill inscribed text into the chat bar
+item.magiadaemonica.inscribed_scroll.tooltip1=%1$s to fill inscribed text into the chat bar
 
 item.magiadaemonica.infernal_scrap.name=Infernal Scrap
 item.magiadaemonica.infernal_scrap.tooltip=A strange dark metal, it does not bend or break, it feels slightly warm to the touch
@@ -190,8 +190,6 @@ contract.magiadaemonica.offering.choice.relic=Infernal Relic
 
 contract.magiadaemonica.sign=Sign
 
-jei.category.magiadaemonica.plant_hybridizations=Plant Hybridizations
-
 invocation.magiadaemonica.component.exhaustion=Drained Exhaustion:§4§o%1$s
 invocation.magiadaemonica.component.optional=%1$s §7§o(optional)
 invocation.magiadaemonica.component.vocalis=Vocalis component: §4§o%1$s
@@ -222,3 +220,5 @@ command.magiadaemonica.boons.remove.success=Removed boon %2$s from %1$s.
 command.magiadaemonica.boons.remove.failure=Unable to remove boon %2$s from %1$s.
 command.magiadaemonica.boons.failure.subcommand=%1$s is not a recognized subcommand.
 command.magiadaemonica.boons.failure.args=Command %1$s requires a specified boon.
+
+jei.category.magiadaemonica.plant_hybridizations=Plant Hybridizations

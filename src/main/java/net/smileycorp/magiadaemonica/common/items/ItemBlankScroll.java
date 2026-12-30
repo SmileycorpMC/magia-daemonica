@@ -8,6 +8,7 @@ import net.minecraft.util.EnumActionResult;
 import net.minecraft.util.EnumHand;
 import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.world.World;
+import net.smileycorp.magiadaemonica.client.ClientUtils;
 import net.smileycorp.magiadaemonica.common.network.BlankScrollMessage;
 import org.jetbrains.annotations.Nullable;
 
@@ -30,7 +31,7 @@ public class ItemBlankScroll extends ItemDaemonica {
 
     @Override
     public void addInformation(ItemStack stack, @Nullable World world, List<String> tooltip, ITooltipFlag flag) {
-        tooltip.add(new TextComponentTranslation("item.magiadaemonica.blank_scroll.tooltip").getFormattedText());
+        tooltip.add(new TextComponentTranslation("item.magiadaemonica.blank_scroll.tooltip", ClientUtils.getUseKeyText()).getFormattedText());
         super.addInformation(stack, world, tooltip, flag);
     }
 

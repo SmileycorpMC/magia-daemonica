@@ -18,6 +18,7 @@ import net.minecraft.util.math.Vec3d;
 import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.world.World;
 import net.minecraftforge.fml.common.FMLCommonHandler;
+import net.smileycorp.magiadaemonica.client.ClientUtils;
 import net.smileycorp.magiadaemonica.common.EnumParticle;
 import net.smileycorp.magiadaemonica.common.damage.DaemonicaDamageSources;
 
@@ -72,7 +73,8 @@ public class ItemKnife extends ItemDaemonica {
 
     @Override
     public void addInformation(ItemStack stack, @Nullable World world, List<String> tooltip, ITooltipFlag flag) {
-        tooltip.add(new TextComponentTranslation("item.magiadaemonica.knife.tooltip").getFormattedText());
+        tooltip.add(new TextComponentTranslation("item.magiadaemonica.knife.tooltip", ClientUtils.getUseKeyText())
+                .getFormattedText());
         super.addInformation(stack, world, tooltip, flag);
     }
 

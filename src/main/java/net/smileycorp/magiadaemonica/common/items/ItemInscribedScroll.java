@@ -17,8 +17,8 @@ import net.minecraft.util.text.TextComponentString;
 import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.util.text.TextFormatting;
 import net.minecraft.world.World;
+import net.smileycorp.magiadaemonica.client.ClientUtils;
 import net.smileycorp.magiadaemonica.common.invocations.Invocation;
-import net.smileycorp.magiadaemonica.common.invocations.InvocationContext;
 import net.smileycorp.magiadaemonica.common.invocations.InvocationsRegistry;
 import net.smileycorp.magiadaemonica.common.network.FillChatMessage;
 import org.jetbrains.annotations.Nullable;
@@ -65,7 +65,7 @@ public class ItemInscribedScroll extends ItemDaemonica {
             component.setStyle(new Style().setItalic(true).setColor(TextFormatting.WHITE));
             tooltip.add(new TextComponentTranslation("item.magiadaemonica.inscribed_scroll.tooltip", component).getFormattedText());
         }
-        tooltip.add(new TextComponentTranslation("item.magiadaemonica.inscribed_scroll.tooltip1").getFormattedText());
+        tooltip.add(new TextComponentTranslation("item.magiadaemonica.inscribed_scroll.tooltip1", ClientUtils.getUseKeyText()).getFormattedText());
         super.addInformation(stack, world, tooltip, flag);
     }
 

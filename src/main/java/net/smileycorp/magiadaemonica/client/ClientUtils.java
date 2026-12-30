@@ -6,14 +6,21 @@ import net.minecraft.client.renderer.BufferBuilder;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
+import net.minecraft.client.settings.KeyBinding;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.EnumHand;
 import net.minecraft.util.EnumHandSide;
 import net.minecraft.util.math.Vec3d;
+import net.minecraft.util.text.ITextComponent;
+import net.minecraft.util.text.Style;
+import net.minecraft.util.text.TextComponentString;
+import net.minecraft.util.text.TextFormatting;
 import net.smileycorp.atlas.api.util.DirectionUtils;
 import net.smileycorp.magiadaemonica.common.potions.PotionSin;
 
 public class ClientUtils {
+
+    private static final Minecraft mc = Minecraft.getMinecraft();
 
     public static void renderPlane(double x1, double y1, double z1, double x2, double y2, double z2, float r, float g, float b, float a, boolean doubleFaced) {
         Tessellator tessellator = Tessellator.getInstance();
@@ -34,7 +41,7 @@ public class ClientUtils {
     }
 
     public static Vec3d getHandPosition(EnumHand hand) {
-        EntityPlayer player = Minecraft.getMinecraft().player;
+        EntityPlayer player =mc.player;
         Vec3d look = player.getLook(1);
         Vec3d origin = player.getPositionEyes(1);
         boolean right = hand == EnumHand.MAIN_HAND && player.getPrimaryHand() == EnumHandSide.RIGHT;
@@ -50,13 +57,21 @@ public class ClientUtils {
     }
 
     public static void renderSinLock(int x, int y) {
-        Minecraft mc = Minecraft.getMinecraft();
         GlStateManager.pushMatrix();
         float a = ((float) Math.sin((mc.player.ticksExisted + mc.getRenderPartialTicks()) * 0.1f) + 1) * 0.5f;
         GlStateManager.color(1, 1, 1, a);
         mc.renderEngine.bindTexture(PotionSin.LOCK_TEXTURE);
         Gui.drawScaledCustomSizeModalRect(x, y, 0, 0 , 22, 22, 22, 22, 22, 22);
         GlStateManager.popMatrix();
+    }
+
+    public static ITextComponent getKeyText(KeyBinding key) {
+        return new TextComponentString("[" + key.getDisplayName() + "]").setStyle(new Style().setItalic(true)
+                .setColor(TextFormatting.AQUA));
+    }
+
+    public static ITextComponent getUseKeyText() {
+        return getKeyText(mc.gameSettings.keyBindUseItem);
     }
 
 }
