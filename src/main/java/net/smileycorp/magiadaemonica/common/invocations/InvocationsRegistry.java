@@ -12,7 +12,6 @@ import net.smileycorp.magiadaemonica.common.network.InvocationMessage;
 import net.smileycorp.magiadaemonica.common.rituals.summoning.SummoningCircle;
 
 import java.util.Collection;
-import java.util.List;
 import java.util.Map;
 
 public class InvocationsRegistry {
